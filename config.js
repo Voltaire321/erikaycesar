@@ -27,8 +27,8 @@ const CONFIG = {
 
   // ---------- Tiempos, en segundos contados desde el toque ----------
   INICIO_CANCION: 0,   // cuándo empieza la canción
-  TERMINAL: 3,         // cuánto dura la escritura tipo terminal
-  FORMAR: 5,           // cuánto tardan las letras en formar el ramo
+  TERMINAL: 5,         // cuánto dura la escritura tipo terminal
+  FORMAR: 10,           // cuánto tardan las letras en formar el ramo
   MENSAJE_EN: 12,      // cuándo empieza a escribirse el mensaje
   CICLO: 12,           // duración del ciclo del ramo vivo (se repite sin saltos)
   LETRAS_POR_SEGUNDO: 8, // velocidad de escritura del mensaje
