@@ -20,6 +20,8 @@ giro, posición de los tulipanes y tamaño de letra.
 ## Música
 
 La página reproduce el archivo indicado en `CANCION`. Si no existe, funciona en silencio.
+Para pruebas en tu computadora (127.0.0.1 o localhost) se usa `CANCION_LOCAL`, que la página
+publicada ignora.
 
 Publica solo música que tengas derecho a compartir (propia, CC0 o CC BY con su atribución, por
 ejemplo de [incompetech.com](https://incompetech.com) o

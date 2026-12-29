@@ -20,7 +20,10 @@ const CONFIG = {
   // ---------- Música ----------
   // Archivo de la canción (en la misma carpeta que index.html).
   // Si el archivo no existe, la página funciona sin sonido.
-  CANCION: "cancion.mp3",
+  CANCION: "musica.mp3",
+  // Canción solo para pruebas en tu computadora (127.0.0.1 o localhost).
+  // La página publicada no la usa.
+  CANCION_LOCAL: "",
 
   // ---------- Tiempos, en segundos contados desde el toque ----------
   INICIO_CANCION: 0,   // cuándo empieza la canción

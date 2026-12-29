@@ -6,6 +6,8 @@
   const message = $("mensaje"), startButton = $("inicio"), muteButton = $("silencio"), audio = $("cancion");
   const nextFrame = () => new Promise(requestAnimationFrame);
   const FPS = 30;
+  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const song = (isLocal && C.CANCION_LOCAL) || C.CANCION;
 
   let painter = null, ready = false, failed = false;
   let startTime = null, pausedTotal = 0, hiddenAt = null;
@@ -119,9 +121,9 @@
   }
 
   function setupSong() {
-    if (!C.CANCION) return;
+    if (!song) return;
     audio.addEventListener("error", () => { muteButton.hidden = true; audio.dataset.missing = "1"; });
-    audio.src = C.CANCION;
+    audio.src = song;
   }
 
   muteButton.addEventListener("click", () => {
@@ -135,7 +137,7 @@
     requestAnimationFrame(frame);
     if (startTime === null) return;
     const t = (now - startTime - pausedTotal) / 1000;
-    if (!songStarted && t >= C.INICIO_CANCION && C.CANCION) playSong();
+    if (!songStarted && t >= C.INICIO_CANCION && song) playSong();
 
     if (flightStart === null) {
       typeTerminal(Math.max(0, t), t >= C.TERMINAL && !ready);
@@ -171,7 +173,7 @@
     if (startTime !== null || failed) return;
     startTime = performance.now();
     startButton.hidden = true;
-    if (C.CANCION && !audio.dataset.missing) {
+    if (song && !audio.dataset.missing) {
       muteButton.hidden = false;
       if (C.INICIO_CANCION <= 0) playSong();
       else audio.play().then(() => { if (!songStarted) audio.pause(); }).catch(() => {}); // habilita el audio en iPhone
