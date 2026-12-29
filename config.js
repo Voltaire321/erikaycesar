@@ -31,8 +31,8 @@ const CONFIG = {
   LETRAS_POR_SEGUNDO: 8, // velocidad de escritura del mensaje
 
   // ---------- Ramo ----------
-  PETAL_PINK: [246, 112, 146], // color principal de los tulipanes (rojo, verde, azul: 0-255)
-  PETAL_DEEP: [206, 30, 86],   // color profundo del centro de los pétalos
+  PETAL_PINK: [230, 40, 60], // color principal de los tulipanes (rojo, verde, azul: 0-255)
+  PETAL_DEEP: [150, 0, 30],   // color profundo del centro de los pétalos
   DEW_PER_PETAL: 3,            // gotas de rocío por pétalo exterior
   TURN_ANGLE: -22.77,          // giro del ramo respecto a la cámara, en grados
   // Posición [x, z] de cada tulipán visto desde arriba. Puedes quitar o agregar.
